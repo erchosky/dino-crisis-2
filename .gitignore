@@ -1,0 +1,17 @@
+# Nothing derived from the game disc may be committed: no disc images, no
+# extracted files, no disassembly and no built binaries.
+/disc
+/extracted
+/baserom
+/asm
+/assets
+/build
+/.venv
+.DS_Store
+__pycache__/
+/tools/old-gcc/
+/tools/maspsx/
+/tools/psyq_sigs/
+/tools/permuter/
+/nonmatchings
+*.nosync

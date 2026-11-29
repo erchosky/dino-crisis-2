@@ -1,0 +1,79 @@
+name: Dino Crisis 2 (PAL, SLES-03225)
+sha1: bb221b3afdc5fc6808e077991d91ddcc815c04f0
+options:
+  basename: dc2
+  target_path: baserom/SLES_032.25
+  elf_path: build/dc2.elf
+  base_path: .
+  platform: psx
+  compiler: PSYQ
+
+  asm_path: asm
+  src_path: src
+  build_path: build
+  asset_path: assets
+
+  ld_script_path: build/dc2.ld
+  ld_dependencies: True
+  # include/*.inc are maintained by hand (jlabel is global so the jump tables
+  # in the rodata file can reach labels inside INCLUDE_ASM functions).
+  generate_asm_macros_files: False
+  # Segments and sections are packed back to back in the original executable.
+  ld_align_segment_vram_end: False
+  ld_align_section_vram_end: False
+
+  find_file_boundaries: True
+  gp_value: 0x800A7100
+
+  o_as_suffix: True
+  use_legacy_include_asm: False
+
+  section_order: [".rodata", ".text", ".data", ".bss"]
+
+  symbol_addrs_path:
+    - symbol_addrs.txt
+  reloc_addrs_path:
+    - reloc_addrs.txt
+  undefined_funcs_auto_path: build/undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/undefined_syms_auto.txt
+
+  extensions_path: tools/splat_ext
+
+  subalign: 2
+
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: header
+    type: header
+    start: 0x0
+
+  # Small stack/register helpers linked ahead of .rdata, so they get their own
+  # segment to keep the rodata -> text -> data order of the main segment.
+  - name: start
+    type: code
+    start: 0x800
+    vram: 0x80018000
+    align: 4
+    subsegments:
+      - [0x800, asm, start]
+
+  - name: main
+    type: code
+    start: 0x9C4
+    vram: 0x800181C4
+    # The entry point clears 0x800A7100-0x800B9AB0.
+    bss_size: 0x129B0
+    subsegments:
+      - [0x9C4, rodata, game_rodata]  # rodata of the game code (jump tables, strings)
+      - [0x2F98, rodata, psyq]  # 0x8001A798: library strings and tables
+      - [0x3BB8, asm, crt0]     # 0x8001B3B8: PsyQ NOHEAP.OBJ entry point (bss clear, then main)
+      - [0x3D30, c, game]       # 0x8001B530: the game's own code (937 functions)
+      - [0x56D18, asm, psyq]    # 0x8006E518: PsyQ libraries (libspu, libcd, libgpu, ...)
+      - [0x6E758, data]         # 0x80085F58
+      - [0x8F900, bss]
+  # 0x8F900-0x90000 is zero padding to a 2 KiB boundary, added by tools/mkexe.py.
+  - [0x8F900]

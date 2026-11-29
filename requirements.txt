@@ -1,0 +1,5 @@
+splat64[mips]==0.50.1
+m2c @ git+https://github.com/matt-kempster/m2c
+# decomp-permuter
+pycparser
+toml
