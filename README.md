@@ -9,6 +9,10 @@ Reconstrucción del código fuente del ejecutable de Dino Crisis 2 para PlayStat
 con el objetivo final de portarlo a plataformas modernas (navegador vía WebAssembly)
 y poder mejorar gráficos y jugabilidad.
 
+## Por dónde empezaría
+
+El recorrido del repositorio empieza en la preparación del disco PAL y sigue por los símbolos, la extracción y la comprobación de la recompilación. Si quieres saber cuánto está reconstruido, baja a la lista de funciones identificadas. Para reproducir el trabajo hace falta tu propia copia del disco.
+
 ## Regla del proyecto: trae tu propio disco
 
 Este repositorio **no contiene ni contendrá** nada del juego: ni la imagen del disco,
