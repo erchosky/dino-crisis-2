@@ -1,5 +1,10 @@
 # Dino Crisis 2 — descompilación (PAL, SLES-03225)
 
+La idea de este proyecto es intentar llevar Dino Crisis 2 de PlayStation a plataformas actuales, pero para llegar ahí primero hay que entender y reconstruir lo que hacía el juego original. Estoy trabajando con la versión PAL y su ejecutable, intentando que el código en C reproduzca el original.
+
+Todavía no es un port jugable para el navegador. Hay trabajo hecho en extracción, desensamblado, recompilación e identificación de funciones, y queda bastante por reconstruir. El repositorio no incluye el juego ni sus recursos: cada uno necesita su propia copia y genera los archivos en local.
+
+
 Reconstrucción del código fuente del ejecutable de Dino Crisis 2 para PlayStation,
 con el objetivo final de portarlo a plataformas modernas (navegador vía WebAssembly)
 y poder mejorar gráficos y jugabilidad.
